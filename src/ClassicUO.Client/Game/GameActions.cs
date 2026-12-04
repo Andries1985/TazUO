@@ -618,10 +618,15 @@ internal static class GameActions
         Socket.Send_AttackRequest(serial);
     }
 
-    internal static void QueueOpenCorpse(uint serial, bool ownCorpse = false) =>
+    internal static void QueueOpenCorpse(uint serial, bool ownCorpse = false)
+    {
+        bool opened = false;
+
         ObjectActionQueue.Instance.Enqueue(
             new ObjectActionQueueItem(() =>
             {
+                opened = false;
+
                 if (serial == 0)
                     return;
 
@@ -631,11 +636,20 @@ internal static class GameActions
                     item.IsCorpse &&
                     item.Distance <= ProfileManager.CurrentProfile.AutoOpenCorpseRange
                    )
+                {
                     ObjectActionQueueItem.DoubleClick(serial).Action(); // Using the 'Action' here to remain DRY.
-            }),
+                    opened = true;
+                }
+            })
+            {
+                // A corpse that was too far (or gone) was never opened, so don't start the shared
+                // object delay; letting the queue drain to the next corpse this same tick.
+                TriggersGlobalCooldown = () => opened
+            },
             ownCorpse ? ActionPriority.Immediate :
                 World.Instance.Player.ManualOpenedCorpses.Contains(serial) ? ActionPriority.ManualUseItem : ActionPriority.OpenCorpse
         );
+    }
 
     internal static void DoubleClickQueued(uint serial) => ObjectActionQueue.Instance.Enqueue(ObjectActionQueueItem.DoubleClick(serial), ActionPriority.UseItem);
 
@@ -965,13 +979,19 @@ internal static class GameActions
             int amount = Client.Game.UO.GameCursor.ItemHold.Enabled ? Client.Game.UO.GameCursor.ItemHold.Amount : -1;
             ScriptRecorder.Instance.RecordDragDrop(sourceSerial, container, amount, x, y);
 
-            Client.Game.UO.GameCursor.ItemHold.Enabled = false;
-            Client.Game.UO.GameCursor.ItemHold.Dropped = true;
+            // Only mirror the drop onto the hold when we were actually holding the item. Forced
+            // drops sent by the move queue never populate ItemHold, and marking a stale hold as
+            // dropped would make the deny handler treat unrelated rejections as manual moves.
+            if (Client.Game.UO.GameCursor.ItemHold.Enabled)
+            {
+                Client.Game.UO.GameCursor.ItemHold.Enabled = false;
+                Client.Game.UO.GameCursor.ItemHold.Dropped = true;
+            }
 
             if (ProfileManager.CurrentProfile.QueueManualItemMoves && !force)
             {
                 Client.Game.UO.GameCursor.ItemHold.Clear();
-                ObjectActionQueue.Instance.Enqueue(new MoveRequest(serial, container, (ushort)amount, x, y, z).ToObjectActionQueueItem(), ActionPriority.MoveItem);
+                ObjectActionQueue.Instance.Enqueue(new MoveRequest(serial, container, (ushort)amount, x, y, z).ToObjectActionQueueItem(), ActionPriority.ManualMoveItem);
                 return;
             }
 
