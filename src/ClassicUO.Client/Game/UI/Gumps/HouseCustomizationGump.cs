@@ -1510,7 +1510,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("backup"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
@@ -1531,7 +1531,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("restore"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
@@ -1552,7 +1552,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("sync"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
@@ -1573,7 +1573,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("clear"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
@@ -1594,7 +1594,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("commit"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
@@ -1615,7 +1615,7 @@ namespace ClassicUO.Game.UI.Gumps
                 TazLang.Get("revert"),
                 0,
                 true,
-                0,
+                166,
                 0x0036
             )
             {
