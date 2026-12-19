@@ -3,6 +3,9 @@ All notable changes to TazUO will be recorded here.
 
 ---
 
+## 12/19/26
+* ***Fix:*** Map pins dragged while plotting a course are now sent to the server, so they keep their new position when the map is reopened - [P.R 1283](https://github.com/PlayTazUO/TazUO/pull/1283) ([DavideRei](https://github.com/DavideRei))
+
 ## 12/18/26
 * ***Fix:*** Art previews in the Myra house customization window now show at full size instead of being scaled down to fit their cells - [P.R 1305](https://github.com/PlayTazUO/TazUO/pull/1305) ([bittiez](https://github.com/bittiez))
 
@@ -18,6 +21,7 @@ All notable changes to TazUO will be recorded here.
 * ***Fix:*** Incorrect validation for SOS Gump ID input - [P.R 1291](https://github.com/PlayTazUO/TazUO/pull/1291) ([yuval-po](https://github.com/yuval-po)) 
 
 ## 12/12/26
+* ***Fix:*** Corpses respond to hover and clicks over their whole graphic, instead of only the part above their own tile - [P.R 1284](https://github.com/PlayTazUO/TazUO/pull/1284) ([DavideRei](https://github.com/DavideRei))
 * ***Feature:*** The EnhancedMap settings window now shows whether it is connected, and a connected session is marked with a green `[E.M]` next to the world map's coordinates - [P.R 1287](https://github.com/PlayTazUO/TazUO/pull/1287) ([bittiez](https://github.com/bittiez))
 * ***Fix:*** A book page the client can't place no longer garbles the pages after it, and saving a page with characters that take 3 bytes in UTF-8 no longer fails - [P.R 1282](https://github.com/PlayTazUO/TazUO/pull/1282) ([DavideRei](https://github.com/DavideRei))
 * ***Feature:*** Optional Item drag padding (accessiblity feature) - - [P.R 1285](https://github.com/PlayTazUO/TazUO/pull/1285) ([yuval-po](https://github.com/yuval-po)) 
