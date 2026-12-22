@@ -3,6 +3,30 @@ All notable changes to TazUO will be recorded here.
 
 ---
 
+## 12/22/26
+* ***Feature:*** House customization now remembers per server whether you last used the classic gump or the modern window and reopens that one next time - [P.R 1319](https://github.com/PlayTazUO/TazUO/pull/1319) ([bittiez](https://github.com/bittiez))
+* ***Feature:*** Bulletin boards now have an alternative Myra window with a scrollable message list, read/reply/compose windows, and a button to switch between the classic gump and the modern window - the choice is remembered per server - [P.R 1319](https://github.com/PlayTazUO/TazUO/pull/1319) ([bittiez](https://github.com/bittiez))
+* ***Feature:*** The modern paperdoll's top-right menu now uses the standard context menu, so it follows your context menu scale setting and stays on screen - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Auto resync on long pings no longer keeps attempting resyncs and printing "Possible connection hang, resync attempted" while the connection lost popup is showing - it now only runs while the socket is still connected - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** UltimaLive hash queries no longer crash with a `NullReferenceException` when the map being hashed is missing its map, staidx, or statics files - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** SQLite "disk I/O error" failures now quarantine and recreate the unusable database instead of crashing the client, matching the existing recovery for corrupt or unopenable databases - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Truncated or corrupt `skills.mul`/`Skills.idx` entries no longer crash startup with `EndOfStreamException` - invalid index entries are skipped and oversized entries are clamped to the available file data - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Character creation city selection no longer crashes with `IndexOutOfRangeException` when fewer than six maps are loaded, such as with custom `maps_layouts` - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** On servers with encryption, the Last Target macro on a land or static tile now works every time instead of only the first - [P.R 1315](https://github.com/PlayTazUO/TazUO/pull/1315) ([DavideRei](https://github.com/DavideRei))
+* ***Fix:*** Gump archives with more than 65,536 entries (custom shards, up to 0x12000 as UOFiddler) are now loaded and shown - equipment whose paperdoll gump falls past 0xFFFF is drawn on the paperdoll, and Equipconv.def rules pointing to such gumps are no longer dropped. The standard client files are unaffected - [P.R 1219](https://github.com/PlayTazUO/TazUO/pull/1219) ([DavideRei](https://github.com/DavideRei))
+
+## 12/21/26
+* ***Feature:*** The options window now shows small orange `[G]`, `[S]`, and `[A]` badges beside global, server, and account settings so you can tell at a glance where each setting is saved - [P.R 1313](https://github.com/PlayTazUO/TazUO/pull/1313) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Hues from 3000 up that exist in the loaded `hues.mul` now display as themselves on items, mobiles and overhead messages instead of falling back to hue 1 (black) - [P.R 1312](https://github.com/PlayTazUO/TazUO/pull/1312) ([bittiez](https://github.com/bittiez))
+* ***Feature:*** The Legion API now has `API.GetClientGumps(typeFilter)` to list open client-side gumps as wrapped gump objects, with an optional case-insensitive partial match on the gump type name
+* ***Feature:*** Wrapped gumps now have `GetGumpType()` to get the underlying gump's type name
+
+## 12/20/26
+* ***Feature:*** Global, server, and account settings now reload in other running clients when one client saves them - [P.R 1307](https://github.com/PlayTazUO/TazUO/pull/1307) ([bittiez](https://github.com/bittiez))
+* ***Feature:*** `Gargoyles Only` is now in the grid highlight preconfigured properties list
+* ***Feature:*** The world map context menu has a new `Only show players on the same map as you` toggle (off by default) that hides party, guild and EnhancedMap players on other facets instead of showing them as edge-pinned gray dots
+* ***Feature:*** The world map's Names/Healthbars submenu has a new `Hide names outside the map view` toggle (off by default) that hides names for players and members pinned at the map edge
+
 ## 12/19/26
 * ***Fix:*** Map pins dragged while plotting a course are now sent to the server, so they keep their new position when the map is reopened - [P.R 1283](https://github.com/PlayTazUO/TazUO/pull/1283) ([DavideRei](https://github.com/DavideRei))
 
