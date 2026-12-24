@@ -3,7 +3,16 @@ All notable changes to TazUO will be recorded here.
 
 ---
 
+## 12/23/26
+* ***Fix:*** House customization placement and support validation now handle teleporters under walls, lowered and short roofs, story-specific stair collisions, and floors on the entrance step row; committing a design with unsupported pieces names the first flagged piece while still asking the server to confirm - [P.R 1957](https://github.com/ClassicUO/ClassicUO/pull/1957) ([tr1age](https://github.com/tr1age))
+* ***Fix:*** House customization perimeter guides now only show on the active story along edges the selected wall can use, while remaining clickable - [P.R 1957](https://github.com/ClassicUO/ClassicUO/pull/1957) ([tr1age](https://github.com/tr1age))
+* ***Feature:*** Servers advertising the New Legacy seasonal graphics flag now show alternate seasonal tree art for spring, autumn, and winter, including snowy cedars and evergreen addons; pathfinding still collides with the original tree art so impassable trees never appear walkable - [P.R 1324](https://github.com/PlayTazUO/TazUO/pull/1324) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Logging in no longer crashes with `DirectoryNotFoundException` when a profile folder name ends with a space or dot, such as a custom profiles path ending in a space or a character name ending in a dot - the returned path is now normalized the same way Windows names the folder - [P.R 1323](https://github.com/PlayTazUO/TazUO/pull/1323) ([bittiez](https://github.com/bittiez))
+* ***Fix:*** Editing writable books no longer loses pages or lines when closing, pasting, undoing across pages, or receiving server updates, and text from one book no longer leaks into the next - [P.R 1325](https://github.com/PlayTazUO/TazUO/pull/1325) ([bittiez](https://github.com/bittiez))
+* ***Feature:*** Gump responses are no longer truncated after 239 characters, and servers can opt into text fields up to 4,096 characters with `longtext` or `longtextlines` on `textentrylimited` controls - [P.R 1325](https://github.com/PlayTazUO/TazUO/pull/1325) ([bittiez](https://github.com/bittiez))
+
 ## 12/22/26
+* ***Feature:*** Grid containers can now be sorted by weight, heaviest first, from the sort button's menu - [P.R 1316](https://github.com/PlayTazUO/TazUO/pull/1316) ([DavideRei](https://github.com/DavideRei))
 * ***Feature:*** House customization now remembers per server whether you last used the classic gump or the modern window and reopens that one next time - [P.R 1319](https://github.com/PlayTazUO/TazUO/pull/1319) ([bittiez](https://github.com/bittiez))
 * ***Feature:*** Bulletin boards now have an alternative Myra window with a scrollable message list, read/reply/compose windows, and a button to switch between the classic gump and the modern window - the choice is remembered per server - [P.R 1319](https://github.com/PlayTazUO/TazUO/pull/1319) ([bittiez](https://github.com/bittiez))
 * ***Feature:*** The modern paperdoll's top-right menu now uses the standard context menu, so it follows your context menu scale setting and stays on screen - [P.R 1317](https://github.com/PlayTazUO/TazUO/pull/1317) ([bittiez](https://github.com/bittiez))
