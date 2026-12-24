@@ -114,7 +114,7 @@ namespace ClassicUO.Game.UI.Gumps
                     1,
                     true,
                     1153,
-                    1300
+                    3124
                 )
                 {
                     ButtonAction = ButtonAction.Activate,
@@ -159,7 +159,7 @@ namespace ClassicUO.Game.UI.Gumps
                 1,
                 true,
                 1153,
-                1300
+                3124
             )
             {
                 ButtonAction = ButtonAction.Activate,
@@ -182,7 +182,7 @@ namespace ClassicUO.Game.UI.Gumps
                 1,
                 true,
                 1153,
-                1300
+                3124
             )
             {
                 ButtonAction = ButtonAction.Activate,
@@ -208,7 +208,7 @@ namespace ClassicUO.Game.UI.Gumps
                     1,
                     true,
                     1153,
-                    1300
+                    3124
                 )
                 {
                     ButtonAction = ButtonAction.Activate,
@@ -337,7 +337,7 @@ namespace ClassicUO.Game.UI.Gumps
                         1,
                         true,
                         1153,
-                        1300
+                        3124
                     )
                     {
                         ButtonAction = ButtonAction.Activate,
