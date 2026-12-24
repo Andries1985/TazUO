@@ -106,7 +106,7 @@ namespace ClassicUO.Game.UI.Gumps
                 (
                     World.Player.Skills.Sum(s => s.Value).ToString("F1"),
                     false,
-                    1300,
+                    3124,
                     0,
                     3
                 ) { X = _bottomComment.X + _bottomComment.Width + S(5), Y = _bottomComment.Y - S(5) }
@@ -882,11 +882,11 @@ namespace ClassicUO.Game.UI.Gumps
                     _buttonStatus.ApplyScale(_gump.UIScale, scalePosition: false);
 
                     Label name;
-                    Add(name = new Label(skill.Name, false, 1300, font: 9));
+                    Add(name = new Label(skill.Name, false, 3124, font: 9));
                     name.X = S(22);
                     name.SetInternalScale(_gump.UIScale);
 
-                    Add(_value = new Label("", false, 1300, font: 9));
+                    Add(_value = new Label("", false, 3124, font: 9));
                     _value.SetInternalScale(_gump.UIScale);
 
                     UpdateValueText(false, false);
