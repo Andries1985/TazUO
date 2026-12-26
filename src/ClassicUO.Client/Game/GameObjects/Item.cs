@@ -3,6 +3,7 @@
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
+using ClassicUO.Configuration;
 using ClassicUO.Game.Data;
 using ClassicUO.Game.Managers;
 using ClassicUO.Game.Scenes;
@@ -31,6 +32,9 @@ namespace ClassicUO.Game.GameObjects
         }
 
         public bool IsCoin => Graphic == 0x0EEA || Graphic == 0x0EED || Graphic == 0x0EF0;
+
+        /// <summary>Parsed tooltip lines for the current OPL, or null until a property list arrives</summary>
+        public ItemPropertiesData Properties => OPL?.Parsed;
 
         public bool MatchesHighlightData;
         public Color HighlightColor = Color.White;
@@ -193,6 +197,48 @@ namespace ClassicUO.Game.GameObjects
         }
 
         /// <summary>
+        /// Queues this item's current state to be saved to the item database
+        /// </summary>
+        public void UpdateDatabase()
+        {
+            if (World?.Player == null || ProfileManager.CurrentProfile?.ItemDatabaseEnabled == false)
+                return;
+
+            if (ItemData.IsDoor || ItemData.IsLight || ItemData.IsInternal || ItemData.IsRoof || ItemData.IsWall || IsMulti || IsCorpse || StaticFilters.IsRock(Graphic) || StaticFilters.IsTree(Graphic, out _))
+                return;
+
+            // Check if ItemData is accessible (TileData might not be loaded yet)
+            Layer layer = Layer.Invalid;
+            try
+            {
+                layer = (Layer)ItemData.Layer;
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Failed to get layer for item {Serial}: {ex.Message}");
+            }
+
+            ItemDatabaseManager.Instance.QueueUpdate(new ItemInfo
+            {
+                Serial = Serial,
+                Graphic = Graphic,
+                Hue = Hue,
+                Name = GetNormalizedName(false),
+                Properties = OPL?.Data, // Will be filled by tooltip if available
+                Container = Container,
+                Layer = layer,
+                UpdatedTime = DateTime.Now,
+                Character = World.Player.Serial,
+                CharacterName = World.Player.Name ?? string.Empty,
+                ServerName = ProfileManager.CurrentProfile?.ServerName ?? "unknown",
+                X = X,
+                Y = Y,
+                OnGround = OnGround,
+                CustomName = CustomName ?? string.Empty,
+            });
+        }
+
+        /// <summary>
         /// Gets a display friendly name for this item, preferring the cached OPL name
         /// (received from the server) and falling back to the item data name.
         /// </summary>
@@ -259,6 +305,8 @@ namespace ClassicUO.Game.GameObjects
             {
                 return;
             }
+
+            World?.BoatMovingManager?.RemoveEntity(Serial);
 
             // Remove from corpse collection if this was a corpse
             if (_wasCorpse)

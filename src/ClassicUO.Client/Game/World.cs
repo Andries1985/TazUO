@@ -426,8 +426,6 @@ namespace ClassicUO.Game
             {
                 string lastChar = LastCharacterManager.GetLastCharacter(LoginScene.Account, ServerName);
                 ProfileManager.Load(ServerName, LoginScene.Account, lastChar, serial);
-                SoundFilterManager.MigrateLegacySqlSettings();
-                SeasonFilter.MigrateLegacySqlSettings();
             }
 
             if (Player != null)
@@ -1101,6 +1099,7 @@ namespace ClassicUO.Game
             UIManager.GetGump<BaseHealthBarGump>(Player?.Serial)?.Dispose();
 
             ObjectToRemove = 0;
+            ItemMoveManager.Instance.Reset();
             LastObject = 0;
             Items.Clear();
             Mobiles.Clear();

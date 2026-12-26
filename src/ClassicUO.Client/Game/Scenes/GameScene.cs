@@ -213,7 +213,7 @@ namespace ClassicUO.Game.Scenes
             GridContainerSaveData.Instance.Load();
             ScreenOverlayManager.Instance.Start();
 
-            Client.Game.UO.GameCursor.ItemHold.Clear();
+            ItemMoveManager.Instance.Reset();
 
             NameOverHeadManager.Load();
 
@@ -437,7 +437,7 @@ namespace ClassicUO.Game.Scenes
             Client.Game.Audio?.StopSounds();
 
             Client.Game.SetWindowTitle(string.Empty);
-            Client.Game.UO.GameCursor.ItemHold.Clear();
+            ItemMoveManager.Instance.Reset();
 
             try
             {
@@ -1414,6 +1414,9 @@ namespace ClassicUO.Game.Scenes
                 batcher.Draw(
                     _lightRenderTarget,
                     new Rectangle(0, 0, Camera.Bounds.Width, Camera.Bounds.Height),
+                    // Same crop as the world: the target is padded for the screen shake, and drawing all
+                    // of it would shrink the lights towards the center of the viewport.
+                    _worldSrcRect,
                     hue
                 );
 

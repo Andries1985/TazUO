@@ -22,9 +22,7 @@ internal static class ItemHelpers
         uint containerSerial
     )
     {
-        if (Client.Game.UO.GameCursor.ItemHold.Serial == serial)
-            if (Client.Game.UO.GameCursor.ItemHold.Dropped)
-                Client.Game.UO.GameCursor.ItemHold.Clear();
+        ItemMoveManager.Instance.HandleItemAddedToContainer(serial);
 
         Entity container = world.Get(containerSerial);
 
@@ -92,7 +90,7 @@ internal static class ItemHelpers
         }
         else if (SerialHelper.IsItem(containerSerial))
         {
-            ItemDatabaseManager.Instance.AddOrUpdateItem(item, world);
+            item.UpdateDatabase();
 
             if (BulletinBoardViews.Find(containerSerial) != null)
                 AsyncNetClient.Socket.Send_BulletinBoardRequestMessageSummary(
